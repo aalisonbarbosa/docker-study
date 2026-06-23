@@ -1,13 +1,12 @@
-import { v4 as uuid } from "uuid";
+import mongoose from "mongoose";
 
-export class Task {
-  id;
-  title;
-  completed;
+const task = new mongoose.Schema({
+  title: String,
+  completed: {
+    type: Boolean,
+    default: false,
+  },
+});
 
-  constructor(title) {
-    this.id = uuid();
-    this.title = title;
-    this.completed = false;
-  }
-}
+const Task = mongoose.model("Task", task);
+export default Task;
